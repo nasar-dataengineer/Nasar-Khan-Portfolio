@@ -30,6 +30,8 @@
 
 .portfolio-page .hero {
   min-height: 880px;
+  height: auto;
+  max-height: none;
   padding-top: 170px;
   padding-bottom: 125px;
 }
@@ -87,12 +89,18 @@
 .proof-strip div {
   display: grid;
   gap: 5px;
+  min-width: max-content;
 }
 
 .proof-strip strong {
   color: #ffe4df;
   font-size: 17px;
   letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.proof-strip span {
+  white-space: nowrap;
 }
 
 .proof-strip span,
@@ -658,6 +666,72 @@
   line-height: 1.8;
 }
 
+.whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 20px;
+  border: 1px solid rgba(37, 211, 102, 0.65);
+  background: rgba(37, 211, 102, 0.12);
+  color: #d7ffe5;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-button:hover {
+  background: rgba(37, 211, 102, 0.22);
+  transform: translateY(-2px);
+}
+
+.whatsapp-button svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+.whatsapp-button span {
+  font-size: 15px;
+}
+
+.contact-methods .contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #ffaaa0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact-methods .contact-link svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: currentColor;
+}
+
+.contact-methods .linkedin-link {
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(240, 90, 79, 0.45);
+  background: rgba(240, 90, 79, 0.12);
+  color: #fff4f1;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.contact-methods .linkedin-link:hover {
+  background: rgba(240, 90, 79, 0.22);
+  transform: translateY(-2px);
+}
+
 .contact-hint span {
   padding: 0 7px;
   color: var(--profile-red);
@@ -672,6 +746,26 @@
 .portfolio-page .socials span {
   color: #d7beba;
   line-height: 1.7;
+}
+
+.portfolio-page .footer-whatsapp {
+  color: #d7ffe5;
+  text-decoration: none;
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.footer-contact-links a {
+  color: #d7beba;
+  text-decoration: none;
+}
+
+.footer-contact-links a:hover {
+  color: #ff786e;
 }
 
 .portfolio-page :focus-visible {
@@ -1086,6 +1180,10 @@
 }
 
 @media (max-width: 650px) {
+  .portfolio-page .hero-copy {
+    width: 100%;
+  }
+
   .portfolio-page .hero-actions {
     max-width: 260px;
     gap: 10px 12px;
@@ -2048,6 +2146,10 @@ html.is-loading {
 }
 
 @media (max-width: 650px) {
+  .whatsapp-button {
+    width: 100%;
+  }
+
   .publication-card {
     grid-template-columns: 56px 1fr;
     gap: 18px;
